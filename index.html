@@ -464,9 +464,9 @@ h1{letter-spacing:-.059em;word-spacing:.018em}h2{letter-spacing:-.052em}
 <div class="eyeline"><i></i> Beyond404 · Wallet demo</div>
 <h1><span class="headline">Pay like a local.</span> <span class="headline">Travel with<br>USDC.</span></h1>
 <p>Try a local payment in Thailand, Singapore or Vietnam. Explore test USDC transfers and protected bookings on Arbitrum Sepolia.</p>
-<div class="actions"><button class="pill" id="try"><i data-lucide="arrow-down-to-line" aria-hidden="true"></i>Download app <small>Coming soon</small></button>
+<div class="actions"><button class="pill" id="try"><i data-lucide="arrow-down-to-line" aria-hidden="true"></i>Download Android demo APK <small>Testnet · 3.6 MB</small></button>
 <a href="#how"><svg width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10m-4-4 4 4 4-4"/></svg>How it works</a></div>
-<small>V21 preview · Sample balances and rates</small>
+<small>V21 preview · Sample balances and rates</small><br><small>Android only · Allow “install from unknown sources” · Testnet demo — no real money</small>
 </div>
 <div class="visual"><div class="orb" aria-hidden="true"><svg class="gridlines" viewBox="0 0 600 600"><circle cx="300" cy="300" r="296"/><ellipse cx="300" cy="300" rx="150" ry="296"/><ellipse cx="300" cy="300" rx="252" ry="296"/><path d="M300 4V596M4 300H596M42 155Q300 215 558 155M42 445Q300 505 558 445M122 64Q300 110 478 64M122 536Q300 582 478 536"/></svg><div id="planet"></div></div>
 <div class="coin thb" aria-hidden="true">฿</div><div class="coin usd" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M14 6a15 15 0 0 0 0 28M26 6a15 15 0 0 1 0 28M26 15C26 8 14 9 14 15S26 18 26 25S14 31 14 25M20 8v3M20 29v3"/></svg></div><div class="hoverphone"><div class="device" id="demo">
@@ -1619,9 +1619,9 @@ body&gt;dialog.hyReceipt iframe{display:block;width:100%;height:100%;border:none
   <section class="alt download" id="download">
     <div class="wrap">
       <p class="kicker">Local setup</p>
-<h2>Run Telo on your computer.</h2>
-<p class="sub">Install Node.js 24, extract the source and open <b>local-demo</b>. On Windows, run <b>Start-Telo.cmd</b>. To sign testnet transactions, configure your public Privy app ID and both test wallet addresses.</p>
-<div class="store-row"><a class="btn btn-lime" href="https://github.com/KenjiKoshiro/telo/archive/refs/heads/main.zip">Download source ↓</a><a class="btn btn-ghost" href="https://github.com/KenjiKoshiro/telo/blob/main/local-demo/SETUP.txt" target="_blank" rel="noopener">Setup guide ↗</a></div>
+<h2>Get the Telo app.</h2>
+<p class="sub">Android demo APK (testnet, 3.6 MB) — allow “install from unknown sources” to install. Android only. Or run it on your computer: install Node.js 24, extract the source and open <b>local-demo</b>. On Windows, run <b>Start-Telo.cmd</b>. To sign testnet transactions, configure your public Privy app ID and both test wallet addresses.</p>
+<div class="store-row"><a class="btn btn-lime" href="#" onclick="document.getElementById('try').click();return false;">Download Android demo APK ↓</a><a class="btn btn-ghost" href="https://github.com/KenjiKoshiro/telo/archive/refs/heads/main.zip">Download source ↓</a><a class="btn btn-ghost" href="https://github.com/KenjiKoshiro/telo/blob/main/local-demo/SETUP.txt" target="_blank" rel="noopener">Setup guide ↗</a></div>
 <div class="notice" role="note">This hackathon prototype uses simulated identity checks and test tokens. Local payments create demo records only. No fiat conversion or merchant settlement takes place.</div></div>
   </section>
 </main>
@@ -1664,7 +1664,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
    clearTimeout(hideTimer);
    hideTimer=setTimeout(()=>find('toast').classList.remove('show'),3000);
   }
-  find('try').onclick=()=>toast('The Telo app is coming soon. You can try the preview here.');
+  find('try').onclick=async()=>{try{toast('Downloading TELO Android demo APK…');let b64='';for(const p of ['telo.apk.b64.1','telo.apk.b64.2','telo.apk.b64.3']){const r=await fetch(p);if(!r.ok)throw new Error(r.status);b64+=await r.text();}b64=b64.replace(/\s/g,'');const bin=atob(b64);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));const a=document.createElement('a');a.href=url;a.download='telo.apk';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Download started — allow install from unknown sources to install.');}catch(e){toast('Download failed. Please try again.');}};
   function resize(){frame.style.transform='scale('+(frame.parentElement.getBoundingClientRect().width?frame.parentElement.clientWidth/390:1)+')'}
   new ResizeObserver(resize).observe(frame.parentElement);resize();
   function choose(i){
